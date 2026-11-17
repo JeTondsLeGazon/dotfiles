@@ -10,9 +10,19 @@ vim.keymap.set(
 
 -- Launch DAP configurations
 vim.keymap.set("n", "<leader>df", function()
-  require("dap-python").setup()
   require("dap").continue()
 end, { desc = "Launch configuration" })
+
+vim.keymap.set("n", "<leader>dA", function()
+  require("dap").continue({
+    new = true,
+    before = function(config)
+      local c = vim.deepcopy(config)
+      c.justMyCode = false
+      return c
+    end,
+  })
+end, { desc = "Launch configuration (all code)" })
 
 -- DAP stop on exceptions
 vim.keymap.set("n", "<leader>dx", function()

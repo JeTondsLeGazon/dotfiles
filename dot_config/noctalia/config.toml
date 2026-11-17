@@ -7,4 +7,4 @@ glyph = "shield-lock"
 tooltip = "Connect to GlobalProtect VPN"
 
 [widget.global-protect.actions]
-left = "exec systemctl --no-ask-password start globalprotect-connect.service"
+left = "exec alacritty --hold -e /opt/global_protect_connect.sh.bak2"

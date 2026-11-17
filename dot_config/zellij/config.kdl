@@ -15,6 +15,7 @@ keybinds clear-defaults=true {
         bind "d" { NewPane "down"; SwitchToMode "normal"; }
         bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
         bind "f" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "g" { IgnorePaneOutput; SwitchToMode "normal"; }
         bind "h" { MoveFocus "left"; }
         bind "i" { TogglePanePinned; SwitchToMode "normal"; }
         bind "j" { MoveFocus "down"; }
@@ -34,6 +35,8 @@ keybinds clear-defaults=true {
         bind "Alt p" { SwitchToMode "normal"; }
         bind "r" { NewPane "right"; SwitchToMode "normal"; }
         bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
+        bind "u" { MutePane; SwitchToMode "normal"; }
+        bind "V" { WatchPane; SwitchToMode "normal"; }
         bind "v" {
             Run "/home/hugo/.config/zellij/bin/zellij-fvim-pane" {
                 name "fvim"
@@ -68,6 +71,7 @@ keybinds clear-defaults=true {
         bind "r" { SwitchToMode "renametab"; TabNameInput 0; }
         bind "s" { ToggleActiveSyncTab; SwitchToMode "normal"; }
         bind "Alt t" { SwitchToMode "normal"; }
+        bind "u" { MuteTab; SwitchToMode "normal"; }
         bind "x" { CloseTab; SwitchToMode "normal"; }
         bind "tab" { ToggleTab; }
     }
@@ -116,6 +120,8 @@ keybinds clear-defaults=true {
         bind "w" { SearchToggleOption "Wrap"; }
     }
     session {
+        bind "left" { GoToPreviousSession; SwitchToMode "normal"; }
+        bind "right" { GoToNextSession; SwitchToMode "normal"; }
         bind "a" {
             LaunchOrFocusPlugin "zellij:about" {
                 floating true
@@ -130,6 +136,8 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
+        bind "i" { ToggleSessionCard; SwitchToMode "normal"; }
+        bind "n" { GoToNextAttention; SwitchToMode "normal"; }
         bind "Alt o" { SwitchToMode "normal"; }
         bind "p" {
             LaunchOrFocusPlugin "plugin-manager" {
@@ -145,6 +153,7 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
+        bind "u" { MuteSession; SwitchToMode "normal"; }
         bind "w" {
             LaunchOrFocusPlugin "session-manager" {
                 floating true
@@ -152,6 +161,7 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
+        bind "tab" { ToggleSession; SwitchToMode "normal"; }
     }
     shared {
         bind "Alt left" { MoveFocus "left"; }
@@ -168,6 +178,8 @@ keybinds clear-defaults=true {
         bind "Alt j" { MoveFocus "down"; }
         bind "Alt k" { MoveFocus "up"; }
         bind "Alt l" { MoveFocus "right"; }
+        bind "Alt [" { GoToPreviousTab; }
+        bind "Alt ]" { GoToNextTab; }
     }
     shared_except "locked" {
         bind "Alt Shift p" { ToggleGroupMarking; }
@@ -563,3 +575,31 @@ advanced_mouse_actions false
 // can be useful for removing wrappers around commands
 // Note: be sure to escape backslashes and similar characters properly
 // post_command_discovery_hook "echo $RESURRECT_COMMAND | sed <your_regex_here>"
+
+attention {
+    enabled true
+    frame_markers true
+    tab_markers true
+    host_status true
+    tray_icon true
+    idle_rule "all"
+    done_threshold_secs 10
+    track_commands true
+    idle_activity_secs 10
+    idle_silence_secs 3
+    startup_card "attention"
+    desktop_notifications {
+        needs_you true
+        failed true
+        done true
+    }
+    tray_badge {
+        needs_you true
+        failed true
+        done true
+        working true
+        quiet false
+        new_output false
+    }
+    notification_details true
+}

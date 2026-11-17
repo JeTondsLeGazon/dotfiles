@@ -1,6 +1,6 @@
 -- Shared table: neotest-python holds a reference to this, so mutating it
 -- before a debug run changes what debugpy receives.
-local dap_args = { justMyCode = true }
+local dap_args = { justMyCode = true, stopAllThreadsOnSuspend = false }
 
 return {
   {

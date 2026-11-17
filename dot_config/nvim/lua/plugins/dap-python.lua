@@ -8,9 +8,16 @@ return {
     {
       "<leader>td",
       function()
-        require("dap-python").test_method()
+        require("dap-python").test_method({ config = { stopAllThreadsOnSuspend = false } })
       end,
       desc = "Debug Nearest",
+    },
+    {
+      "<leader>tD",
+      function()
+        require("dap-python").test_method({ config = { stopAllThreadsOnSuspend = false, justMyCode = false } })
+      end,
+      desc = "Debug Nearest (all code)",
     },
   },
   config = function()
@@ -18,6 +25,8 @@ return {
     local dap = require("dap")
     -- Setup debugpy adapter - uses the python from your environment
     dap_python.setup("python")
+    -- Keep breakpoints in worker threads stopped instead of auto-resuming them.
+    dap.defaults.python.auto_continue_if_many_stopped = false
     -- Ensure test runner is pytest (auto-detection misses setup.cfg)
     dap_python.test_runner = "pytest"
 
