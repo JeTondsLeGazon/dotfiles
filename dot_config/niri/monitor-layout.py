@@ -22,12 +22,20 @@ def arrange():
         return
 
     externals = sorted(
-        (name for name, info in connected.items() if name != "eDP-1" and info.get("logical")),
-        key=lambda name: name != "DP-3",  # Prefer the Huawei if multiple monitors are present.
+        (
+            name
+            for name, info in connected.items()
+            if name != "eDP-1" and info.get("logical")
+        ),
+        key=lambda name: (
+            name != "DP-3"
+        ),  # Prefer the Huawei if multiple monitors are present.
     )
     if not externals:
         if (laptop["x"], laptop["y"]) != (0, 0):
-            subprocess.run(["niri", "msg", "output", "eDP-1", "position", "set", "0", "0"])
+            subprocess.run(
+                ["niri", "msg", "output", "eDP-1", "position", "set", "0", "0"]
+            )
         return
 
     external = externals[0]
@@ -36,7 +44,10 @@ def arrange():
         subprocess.run(
             ["niri", "msg", "output", "eDP-1", "position", "set", str(width), "0"]
         )
-    if (connected[external]["logical"]["x"], connected[external]["logical"]["y"]) != (0, 0):
+    if (connected[external]["logical"]["x"], connected[external]["logical"]["y"]) != (
+        0,
+        0,
+    ):
         subprocess.run(["niri", "msg", "output", external, "position", "set", "0", "0"])
 
 
@@ -44,8 +55,10 @@ def main():
     while True:
         try:
             with subprocess.Popen(
-                ["niri", "msg", "-j", "event-stream"], stdout=subprocess.PIPE,
-                stderr=subprocess.DEVNULL, text=True,
+                ["niri", "msg", "-j", "event-stream"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
             ) as stream:
                 for line in stream.stdout:
                     event = json.loads(line)
