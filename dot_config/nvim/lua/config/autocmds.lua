@@ -26,3 +26,26 @@ vim.api.nvim_create_autocmd("LspDetach", {
     end
   end,
 })
+
+vim.api.nvim_create_user_command("LoadEnv", function(opts)
+  local path = opts.args ~= "" and vim.fn.expand(opts.args)
+    or vim.fs.find(".env", { upward = true, type = "file" })[1]
+  if not path or vim.fn.filereadable(path) == 0 then
+    vim.notify("LoadEnv: .env file not found", vim.log.levels.WARN)
+    return
+  end
+
+  local count = 0
+  for line in io.lines(path) do
+    local k, v = line:match("^%s*export%s+([%w_]+)%s*=%s*(.-)%s*$")
+    if not k then
+      k, v = line:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
+    end
+    if k then
+      v = v:gsub('^"(.*)"$', "%1"):gsub("^'(.*)'$", "%1")
+      vim.env[k] = v
+      count = count + 1
+    end
+  end
+  vim.notify(("Loaded %d env vars from %s"):format(count, path))
+end, { nargs = "?", complete = "file", desc = "Load environment variables from a .env file" })
